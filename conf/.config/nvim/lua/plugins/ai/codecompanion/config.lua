@@ -63,7 +63,7 @@ M.adapters = {
           -- @agentclientprotocol/codex-acp の認証方式ID（"api-key" | "chat-gpt"）
           -- 一致しないと先頭の "api-key" が選ばれ、auth.json が API キーで上書きされる
           auth_method = "chat-gpt",
-          model = "gpt-5.6-sol",
+          model = "gpt-6.2-sol",
         },
       })
     end,
