@@ -1,4 +1,13 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  # 既定(disable)では Google の文節候補にカタカナのみの文節(ボタン/タブ等)が含まれると
+  # その組み合わせごと捨てられ、「ついかぼたん」が「追加牡丹」になる。
+  # 注意: Google キャッシュにはフィルタ後の候補が保存されるため、変更時は /tmp/yaskkserv2.cache を消す。
+  yaskkserv2Conf = pkgs.writeText "yaskkserv2.conf" ''
+    google-insert-katakana-only-candidate = enable
+  '';
+in
+{
   # primaryUserの設定（darwin-rebuildを実行するユーザー）
   system.primaryUser = "happy";
 
@@ -290,7 +299,8 @@
       fi
       # --no-daemonize: daemonize するとスクリプトが即終了し、KeepAlive で再実行され続ける
       # --max-connections: 既定の16だと長寿命の nvim/denops が枠を使い切り、新規接続が即切断される
-      exec yaskkserv2 --no-daemonize --max-connections=256 --google-cache-filename=/tmp/yaskkserv2.cache /tmp/dictionary.yaskkserv2
+      # --config-filename: google-insert-katakana-only-candidate は設定ファイルでしか指定できない
+      exec yaskkserv2 --no-daemonize --max-connections=256 --config-filename=${yaskkserv2Conf} --google-cache-filename=/tmp/yaskkserv2.cache /tmp/dictionary.yaskkserv2
     '';
     environment = {
       PATH = "/Users/happy/src/github.com/wachikun/yaskkserv2/target/release";
