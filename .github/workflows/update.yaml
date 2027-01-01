@@ -7,6 +7,8 @@ on:
     # 月末から翌月 1 日が 2 日間隔になるため曜日指定に変えている。
     # OpenCode Go drift（日曜）と曜日をずらして同時実行を避ける。
     - cron: "0 15 * * 3"
+    # 週次更新以外の日は、失敗した更新 PR のみ再更新する。
+    - cron: "0 15 * * 0-2,4-6"
   workflow_dispatch:
 
 permissions:
@@ -20,7 +22,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-retry:
+    if: github.event.schedule == '0 15 * * 0-2,4-6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+      checks: read
+    outputs:
+      retry: ${{ steps.check.outputs.retry }}
+    steps:
+      - name: Check build-darwin on the current auto-updates PR
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&head=$GITHUB_REPOSITORY_OWNER:auto-updates" \
+            --jq '.[0] | select(.draft == false) | .head.sha')
+          if [[ -z "$sha" ]]; then
+            echo "No open non-draft update PR."
+            exit 0
+          fi
+
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs?check_name=build-darwin&filter=latest" \
+            --jq '[.check_runs[] | select(.app.slug == "github-actions")] | max_by(.id) | .conclusion // "pending"')
+          echo "build-darwin on $sha: $conclusion"
+          if [[ "$conclusion" == failure || "$conclusion" == timed_out ]]; then
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          fi
+
   create-pr:
+    needs: check-retry
+    # 週次・手動では判定をスキップし、日次では再試行対象のときだけ実行する。
+    if: >-
+      !cancelled() && (needs.check-retry.result == 'skipped' ||
+      (needs.check-retry.result == 'success' && needs.check-retry.outputs.retry == 'true'))
     runs-on: ubuntu-latest
     # 実測は約 1 分。nix flake update のネットワーク待ちを見込んで余裕をとる。
     timeout-minutes: 15
