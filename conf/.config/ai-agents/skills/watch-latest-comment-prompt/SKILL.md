@@ -2,7 +2,7 @@
 name: watch-latest-comment-prompt
 description: 作業しているissueの最新コメントをユーザーからのプロンプト（指示）として解釈し、実行する。「最新コメントを実行して」「コメントの指示に対応して」「issueの追記をやって」等のリクエストで使用。内容を確認するだけならwatch-latest-commentを使用。
 argument-hint: "[issue番号（省略時はコンテキストから特定）]"
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # 最新コメントをプロンプトとして実行するスキル

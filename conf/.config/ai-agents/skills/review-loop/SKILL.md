@@ -3,7 +3,7 @@ name: review-loop
 description: Codex を相手にした再帰的コードレビューループ。Codex が独立レビュー → Claude が分類 → 反論があれば Codex にメタレビュー → 合意分を修正、を Circuit Breaker 発動まで繰り返す。「Codex とレビューループしたい」「再帰レビュー」「review-loop」等で起動。
 argument-hint: "[--base <ref>] [--max-rounds <N>]"
 allowed-tools: Bash, Read, Edit, Write, Grep, Glob
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # Codex とのレビューループスキル

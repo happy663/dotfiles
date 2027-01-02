@@ -3,7 +3,7 @@ name: ask
 description: 作業開始前にインタビューを行い、認識を合わせてから実行する。spec/planモードほど大規模ではない、ちょっとした作業を依頼する際に使用。認識齟齬を防ぐため、1-3個の質問で確認してから作業を開始する。
 argument-hint: "[タスク説明]"
 allowed-tools: "*"
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # 対話型タスク実行スキル

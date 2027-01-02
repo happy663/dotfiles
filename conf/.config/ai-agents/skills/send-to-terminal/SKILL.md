@@ -3,7 +3,7 @@ name: send-to-terminal
 description: Neovim内の別ターミナル（インデックス指定）にコマンドやメッセージを送信する。Claude CodeとCodex間の双方向通信に使用。
 argument-hint: "[message]"
 allowed-tools: Bash
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # ターミナル送信スキル

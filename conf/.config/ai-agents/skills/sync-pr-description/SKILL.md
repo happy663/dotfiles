@@ -3,7 +3,7 @@ name: sync-pr-description
 description: PR descriptionと最新のコード差分を比較し、メソッド名・テスト件数・シグネチャ・検証ケースなど「事実」に基づく記述のズレを検出して同期する。リファクタや review 対応で description が陳腐化したときに使用。「PR description を同期」「PR の本文を最新コードに合わせて」「ディスクリプション差分発生時に同期」「sync PR description」等のリクエストで起動する。
 argument-hint: "[<pr-number-or-url>]"
 allowed-tools: Bash, Read, Edit, Grep, Glob
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # PR Description 同期スキル

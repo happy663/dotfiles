@@ -3,7 +3,7 @@ name: pickup-review
 description: "AIが編集したコード・Markdownファイルから人間のインラインレビューマーカー(review-comment:)を抽出し、指摘の意図を整理して議論し、必要な場合だけ修正・マーカー削除まで行う。blockquote形式（> 📝 review-comment: [N] ...）と番号マーカー方式に対応。「レビュー拾って」「コメント拾って」「review-comment対応して」「なぜそうしたか確認して」等の依頼で使用。"
 argument-hint: "[path...|--all]"
 allowed-tools: Bash, Read, Edit, Grep, Glob, mcp__acp__Read, mcp__acp__Edit
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # インラインレビュー拾い上げスキル

@@ -3,7 +3,7 @@ name: request-review
 description: 現在の変更内容をCodex（別ターミナル）にレビュー依頼する。git diffを取得し、レビュー観点と共に送信する。
 argument-hint: ""
 allowed-tools: Bash
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # レビュー依頼スキル

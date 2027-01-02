@@ -3,7 +3,7 @@ name: search-nvim-plugin
 description: Neovimプラグインの実用的な設定例を効率的に収集・分析する。GitHub上で実際に使われているカスタマイズ例を検索し、高度な統合、バランス、実用性を評価してpermalinkで提示する。
 argument-hint: "[プラグイン名]"
 allowed-tools: Bash
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # Neovimプラグイン設定検索スキル

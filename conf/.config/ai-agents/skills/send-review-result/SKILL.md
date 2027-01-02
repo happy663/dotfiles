@@ -3,7 +3,7 @@ name: send-review-result
 description: レビュー結果をClaude Code（別ターミナル）に送信する。Codexでのレビュー完了後に使用。
 argument-hint: ""
 allowed-tools: Bash
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # レビュー結果送信スキル

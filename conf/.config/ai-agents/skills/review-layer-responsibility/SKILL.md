@@ -3,7 +3,7 @@ name: review-layer-responsibility
 description: ソフトウェアアーキテクチャのレビューを行う。コード変更について、層の責務が適切に守られているかを評価。関心の分離、依存性の方向、データの抽象度をチェックし、具体的な改善案を提示する。
 argument-hint: "[変更内容またはファイルパス]"
 allowed-tools: Read, mcp__acp__Read, Grep
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # アーキテクチャレビュースキル

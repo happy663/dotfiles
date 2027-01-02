@@ -3,7 +3,7 @@ name: extract-skill-patterns
 description: 会話履歴を分析し、スキルとして抽出できる再利用可能なパターンを提案する
 argument-hint: ""
 allowed-tools: Read, mcp__acp__Read, Grep, Bash
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # スキル抽出分析スキル

@@ -3,7 +3,7 @@ name: explain-code-deeply
 description: コードを徹底的に詳しく解説する。選択されたコードについて、前提知識から行単位の詳細解説まで、初心者でも完全に理解できるよう段階的に説明する。例え話や図解を使い、専門用語は必ず定義する。
 argument-hint: "[コード]"
 allowed-tools: Read, mcp__acp__Read
-disable-model-invocation: false
+disable-model-invocation: true
 ---
 
 # 徹底的なコード解説
