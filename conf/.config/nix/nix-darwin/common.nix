@@ -189,6 +189,8 @@ in
   # システム全体の設定
   security = {
     # pam.enableSudoTouchIdAuth = true; # TouchIDでのsudo認証を有効化
+    # tmux内のプロセスはGUIセッションから切り離されpam_tidが"UI not available"で失敗するため、GUIセッションへ再接続する
+    pam.services.sudo_local.reattach = true; # tmux内でのsudoでもTouchID認証を有効化
     pam.services.sudo_local.touchIdAuth = true; # sudoでのTouchID認証を有効化
     pam.services.sudo_local.watchIdAuth = true; # sudoでのapple watchでの認証を有効化
   };
@@ -263,6 +265,7 @@ in
       "obsidian"
       "arto"
       "1password"
+      "rex-app"
     ];
     masApps = {
       Kindle = 302584613;
