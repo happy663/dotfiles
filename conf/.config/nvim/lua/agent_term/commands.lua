@@ -8,6 +8,7 @@ local routing = require("agent_term.local.routing")
 local send_to = require("agent_term.picker.send_to")
 local state = require("agent_term.local.state")
 local terminals = require("agent_term.local.terminals")
+local tmux_launch = require("agent_term.tmux_launch")
 
 local M = {}
 local setup_done = false
@@ -269,6 +270,18 @@ function M.setup()
     silent = true,
     desc = "Open Claude + Codex agent terminals",
   })
+
+  -- tmux の新規ウィンドウ (w) / 横分割 (v) で、カレントディレクトリのままエージェント付き nvim を開く。
+  for _, agent in ipairs({ "pi", "claude", "codex" }) do
+    local key = ({ pi = "p", claude = "c", codex = "x" })[agent]
+    local label = "nvim-" .. agent
+    vim.keymap.set("n", "<leader>w" .. key, function()
+      tmux_launch.open("window", agent)
+    end, { noremap = true, silent = true, desc = "New tmux window: " .. label })
+    vim.keymap.set("n", "<leader>v" .. key, function()
+      tmux_launch.open("split", agent)
+    end, { noremap = true, silent = true, desc = "tmux vertical split: " .. label })
+  end
 
   vim.api.nvim_create_user_command("TermList", function()
     local terms = terminals.get_all_terminals()
