@@ -62,23 +62,23 @@ return {
       -- :ObsidianXxx 形式（旧）ではなく :Obsidian xxx 形式（新）を使う
       legacy_commands = false,
     },
-    keys = {
-      { "<leader>nn", "<cmd>Obsidian new<cr>", desc = "Obsidian: new note" },
-      { "<leader>no", "<cmd>Obsidian open<cr>", desc = "Obsidian: open in GUI" },
-      { "<leader>nf", "<cmd>Obsidian search<cr>", desc = "Obsidian: search" },
-      { "<leader>nt", "<cmd>Obsidian today<cr>", desc = "Obsidian: today's daily" },
-      { "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Obsidian: backlinks" },
-      { "<leader>np", "<cmd>Obsidian paste_img<cr>", desc = "Obsidian: paste image" },
-      { "<leader>nl", "<cmd>Obsidian link<cr>", desc = "Obsidian: insert link", mode = "v" },
-      -- obsidian.nvim はブロックIDを付与しないため、アプリの「ブロックへのリンクをコピー」相当を自前で行う
-      {
-        "<leader>ny",
-        function()
-          require("utils.obsidian-block-link").copy()
-        end,
-        desc = "Obsidian: copy block link of current line",
-      },
-    },
+    -- keys = {
+    --   { "<leader>nn", "<cmd>Obsidian new<cr>", desc = "Obsidian: new note" },
+    --   { "<leader>no", "<cmd>Obsidian open<cr>", desc = "Obsidian: open in GUI" },
+    --   { "<leader>nf", "<cmd>Obsidian search<cr>", desc = "Obsidian: search" },
+    --   { "<leader>nt", "<cmd>Obsidian today<cr>", desc = "Obsidian: today's daily" },
+    --   { "<leader>nb", "<cmd>Obsidian backlinks<cr>", desc = "Obsidian: backlinks" },
+    --   { "<leader>np", "<cmd>Obsidian paste_img<cr>", desc = "Obsidian: paste image" },
+    --   { "<leader>nl", "<cmd>Obsidian link<cr>", desc = "Obsidian: insert link", mode = "v" },
+    --   -- obsidian.nvim はブロックIDを付与しないため、アプリの「ブロックへのリンクをコピー」相当を自前で行う
+    --   {
+    --     "<leader>ny",
+    --     function()
+    --       require("utils.obsidian-block-link").copy()
+    --     end,
+    --     desc = "Obsidian: copy block link of current line",
+    --   },
+    -- },
     config = function(_, opts)
       require("obsidian").setup(opts)
 
