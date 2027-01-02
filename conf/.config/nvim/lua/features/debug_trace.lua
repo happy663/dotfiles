@@ -546,6 +546,7 @@ function M.stop()
 
   state.active = false
   vim.notify("[DebugTrace] wrote " .. path, vim.log.levels.INFO)
+  vim.fn.setreg("+", path)
   print(path)
 end
 
