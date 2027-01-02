@@ -1,4 +1,4 @@
-name: Update
+name: Update flake.lock
 
 on:
   schedule:
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  create-pr:
+  update-flake-lock:
     runs-on: ubuntu-latest
     # 実測は約 1 分。nix flake update のネットワーク待ちを見込んで余裕をとる。
     timeout-minutes: 15
