@@ -401,7 +401,7 @@ return {
         callback = function(request)
           if request.match == "CodeCompanionInlineFinished" then
             -- Format the buffer after the inline request has completed
-            vim.lsp.buf.format({ async = false, bufnr = request.bufnr })
+            vim.lsp.buf.format({ async = false, bufnr = request.bufnr, timeout_ms = 10000 })
           end
         end,
       })
