@@ -1,6 +1,7 @@
 ---
 name: grill-me-list
 description: Interview the user about a plan or design by presenting ALL questions at once as a numbered list with recommended answers, instead of one-by-one dialogue. The user replies only to items they disagree with; no reply means the recommendation is accepted. Use when the user wants a plan stress-tested without tiring back-and-forth, or mentions "grill me list" / "一覧でインタビュー" / "まとめて質問".
+disable-model-invocation: false
 ---
 
 計画・設計について、対話の往復なしで認識合わせを行う。grill-me の一覧提示版。

@@ -5,6 +5,7 @@ description: |
   Neovimの起動確認、プラグインエラーの調査、checkhealthの確認、設定変更の動作確認、
   「nvimをデバッグして」「起動確認して」「checkhealth見て」などのリクエストで使用する。
   Agentがnvimを直接実行する必要が生じた場合も、必ずこのスキルの手順を使うこと。
+disable-model-invocation: false
 ---
 
 # Debug Neovim via tmux
