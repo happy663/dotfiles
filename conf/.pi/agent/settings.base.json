@@ -143,8 +143,7 @@
   ],
   "enabledModels": [
     "opencode-go/deepseek-v4.1-flash",
-    "openai-codex/gpt-5.6-sol:high",
-    "openai-codex/gpt-6.1-sol:high"
+    "openai-codex/gpt-6.3-astra:medium"
   ],
   "subagents": {
     "agentOverrides": {
@@ -157,35 +156,33 @@
         "thinking": "low"
       },
       "oracle": {
-        "model": "openai-codex/gpt-5.6-sol",
-        "thinking": "high"
+        "model": "openai-codex/gpt-6.3-astra",
+        "thinking": "medium"
       },
       "planner": {
-        "model": "openai-codex/gpt-5.6-sol",
-        "thinking": "high"
+        "model": "openai-codex/gpt-6.3-astra",
+        "thinking": "medium"
       },
       "researcher": {
         "model": "opencode-go/deepseek-v4-flash",
         "thinking": "medium"
       },
       "reviewer": {
-        "model": "openai-codex/gpt-5.6-sol",
-        "thinking": "high"
+        "model": "openai-codex/gpt-6.3-astra",
+        "thinking": "medium"
       },
       "scout": {
         "model": "opencode-go/deepseek-v4-flash",
         "thinking": "low"
       },
       "worker": {
-        "model": "openai-codex/gpt-5.6-sol",
+        "model": "openai-codex/gpt-6.3-astra",
         "thinking": "high"
       }
     }
   },
   "theme": "light",
   "treeFilterMode": "no-tools",
-  "defaultTools": [
-    "+codemode"
-  ],
+  "defaultTools": ["+codemode"],
   "tuiMode": "regular"
 }
